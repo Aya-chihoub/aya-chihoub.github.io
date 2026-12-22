@@ -326,7 +326,11 @@
       .hero { grid-template-columns: 1fr; }
     }
   .projects-grid .spotlight {grid-column:1/-1; display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:2rem;background:linear-gradient(115deg,#fff,#f0edff);border-color:#cfc5fc}
-    .spotlight img {width:100%;height:auto;border-radius:9px;box-shadow:0 10px 24px #24145817}
+    .demo-links {display:flex;flex-wrap:wrap;gap:.65rem;margin:1.2rem 0 .45rem}
+    .demo-links .btn-primary {background:#5641c7}
+    .demo-links .btn-primary:hover {background:#402ba9}
+    .spotlight small {font-size:.77rem;color:#545468}
+    .spotlight img {display:block;width:100%;height:auto;border-radius:9px;box-shadow:0 10px 24px #24145817}
     .spotlight h3 {font-size:clamp(1.7rem,3vw,2.4rem)}
     .projects-grid .spotlight[hidden] {display:none}
     @media(max-width:760px){.projects-grid .spotlight {grid-template-columns:1fr;gap:1.2rem;padding:1.3rem}}
@@ -459,17 +463,21 @@
   </div>
   <p class="project-count" aria-live="polite"></p>
   <div class="projects-grid">
-    <a class="project-card spotlight" data-category="featured nlp data software" href="https://github.com/Aya-chihoub/InsightOps" target="_blank" rel="noopener noreferrer">
+    <article class="project-card spotlight" data-category="featured nlp data software">
       <div>
         <p class="project-type">Agentic AI · Data analytics</p>
         <h3>InsightOps</h3>
         <p>Which month saw the most bike rentals after adjusting for month length? I built an analyst that retrieves business definitions, writes read-only SQL and checks the answer against Pandas before reporting it.</p>
         <p class="project-result">All 32 curated offline questions matched independent calculations. The 64-test suite also covers query safety and recovery from failed checks.</p>
         <div class="project-tags"><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">FastAPI</span><span class="tag">SQLite</span></div>
-        <span class="project-link">Explore code and benchmark ↗</span>
+        <div class="demo-links">
+          <a class="btn btn-primary" href="https://aya-chihoub.github.io/InsightOps/" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/Aya-chihoub/InsightOps" target="_blank" rel="noopener noreferrer">Code &amp; results ↗</a>
+        </div>
+        <small>Browser demo · Rule-based analysis · No sign-in</small>
       </div>
-      <img src="insightops.png" width="1440" height="1055" alt="InsightOps dashboard showing the September 2012 peak of 218,573 bike rentals."/>
-    </a>
+      <a href="https://aya-chihoub.github.io/InsightOps/" target="_blank" rel="noopener noreferrer" aria-label="Open the InsightOps live demo"><img src="insightops.png" width="1440" height="1055" alt="InsightOps dashboard showing the September 2012 peak of 218,573 bike rentals."/></a>
+    </article>
     <a class="project-card" data-category="featured data nlp" href="https://github.com/Aya-chihoub/Data-Science-IR-Retrieval-Engine" target="_blank" rel="noopener noreferrer">
       <div class="project-icon" aria-hidden="true">🔍</div>
       <p class="project-type">Data Science</p>
