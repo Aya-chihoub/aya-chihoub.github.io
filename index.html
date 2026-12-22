@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aya Chihoub — AI, Machine Learning &amp; Data Science</title>
+  <title>Aya Chihoub — Applied AI, Generative AI &amp; Data Science</title>
   <meta name="description" content="Aya Chihoub, M2 Computer Science student at Université Paris Cité. Portfolio of applied AI, data science, NLP and computer vision projects. Seeking a final-year internship in 2027." />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
@@ -325,7 +325,12 @@
       .hero-visual { display: none; }
       .hero { grid-template-columns: 1fr; }
     }
-  </style>
+  .projects-grid .spotlight {grid-column:1/-1; display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:2rem;background:linear-gradient(115deg,#fff,#f0edff);border-color:#cfc5fc}
+    .spotlight img {width:100%;height:auto;border-radius:9px;box-shadow:0 10px 24px #24145817}
+    .spotlight h3 {font-size:clamp(1.7rem,3vw,2.4rem)}
+    .projects-grid .spotlight[hidden] {display:none}
+    @media(max-width:760px){.projects-grid .spotlight {grid-template-columns:1fr;gap:1.2rem;padding:1.3rem}}
+    </style>
 </head>
 <body>
 
@@ -346,15 +351,15 @@
 <div class="hero">
   <div class="hero-text">
     <p class="hero-kicker">AYA CHIHOUB · PARIS, FRANCE</p>
-    <h1>I make<br/><em>data speak</em><br/>for itself.</h1>
-    <p>Second-year Master's student in Computer Science (Vision et Machine Intelligente) at Université Paris Cité. I work on applied AI, machine learning, computer vision, NLP and data analytics.</p>
-    <p class="availability">Seeking a 4–6 month final-year internship in Île-de-France in 2027.</p>
+    <h1>I build and<br/><em>evaluate</em><br/>AI systems.</h1>
+    <p>I’m Aya, a computer science master’s student at Université Paris Cité. I build tools that answer questions about data, retrieve relevant documents and track objects in video.</p>
+    <p class="availability">Seeking a 4–6 month internship in applied AI, generative AI or data science in Île-de-France in 2027.</p>
     <div class="hero-badges">
       <span class="badge">Data Science</span>
       <span class="badge">ML Engineering</span>
       <span class="badge">Computer Vision</span>
       <span class="badge">NLP &amp; GenAI</span>
-      <span class="badge">Data Analytics</span>
+      <span class="badge">AI Agents</span>
     </div>
     <div class="hero-links">
       <a href="#projects" class="btn btn-primary">See my work</a>
@@ -442,9 +447,10 @@
 <section id="projects">
   <p class="section-label">Selected work · 2025–2026</p>
   <h2 class="section-title">Projects</h2>
-  <p class="section-intro">Academic research, experiments, data pipelines and software projects. Explore by area or open the repositories for code, methods and results.</p>
+  <p class="section-intro">Start with six featured projects or filter the full collection by field. Each project links to its code and methods.</p>
   <div class="project-filters" aria-label="Filter projects" hidden>
-    <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="filter-btn" data-filter="featured" aria-pressed="true">Featured</button>
+    <button type="button" class="filter-btn" data-filter="all" aria-pressed="false">All</button>
     <button type="button" class="filter-btn" data-filter="ml" aria-pressed="false">Machine Learning</button>
     <button type="button" class="filter-btn" data-filter="vision" aria-pressed="false">Computer Vision</button>
     <button type="button" class="filter-btn" data-filter="nlp" aria-pressed="false">NLP &amp; GenAI</button>
@@ -453,7 +459,54 @@
   </div>
   <p class="project-count" aria-live="polite"></p>
   <div class="projects-grid">
-    <a class="project-card" data-category="vision ml" href="https://github.com/Aya-chihoub/multi-object-tracking-kalman-yolo" target="_blank" rel="noopener noreferrer">
+    <a class="project-card spotlight" data-category="featured nlp data software" href="https://github.com/Aya-chihoub/InsightOps" target="_blank" rel="noopener noreferrer">
+      <div>
+        <p class="project-type">Agentic AI · Data analytics</p>
+        <h3>InsightOps</h3>
+        <p>Which month saw the most bike rentals after adjusting for month length? I built an analyst that retrieves business definitions, writes read-only SQL and checks the answer against Pandas before reporting it.</p>
+        <p class="project-result">All 32 curated offline questions matched independent calculations. The 64-test suite also covers query safety and recovery from failed checks.</p>
+        <div class="project-tags"><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">FastAPI</span><span class="tag">SQLite</span></div>
+        <span class="project-link">Explore code and benchmark ↗</span>
+      </div>
+      <img src="insightops.png" width="1440" height="1055" alt="InsightOps dashboard showing the September 2012 peak of 218,573 bike rentals."/>
+    </a>
+    <a class="project-card" data-category="featured data nlp" href="https://github.com/Aya-chihoub/Data-Science-IR-Retrieval-Engine" target="_blank" rel="noopener noreferrer">
+      <div class="project-icon" aria-hidden="true">🔍</div>
+      <p class="project-type">Data Science</p>
+      <h3>Information Retrieval Engine</h3>
+      <p>Hybrid search across 216,000+ documents using lexical and semantic retrieval, reciprocal rank fusion and learning-to-rank reranking.</p>
+      <p class="project-result">0.54292 best Kaggle score · 0.4827 MRR with reranking</p>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">BM25+</span><span class="tag">SentenceTransformers</span><span class="tag">LightGBM</span></div>
+      <span class="project-link">View repository ↗</span>
+    </a>
+    <a class="project-card" data-category="featured nlp software" href="https://github.com/Aya-chihoub/PromptTrap" target="_blank" rel="noopener noreferrer">
+      <div class="project-icon" aria-hidden="true">🪤</div>
+      <p class="project-type">AI Security</p>
+      <h3>PromptTrap</h3>
+      <p>Built a dashboard that links events across six decoy services to study how agents respond to hidden instructions.</p>
+      <p class="project-result">Matching events flag sessions for review without assuming an AI agent was responsible.</p>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">Honeypots</span><span class="tag">Prompt injection</span></div>
+      <span class="project-link">View repository ↗</span>
+    </a>
+    <a class="project-card" data-category="featured data nlp" href="https://github.com/Aya-chihoub/Entity-Resolution-Pipeline" target="_blank" rel="noopener noreferrer">
+      <div class="project-icon" aria-hidden="true">🔗</div>
+      <p class="project-type">Data Science</p>
+      <h3>Entity Resolution Pipeline</h3>
+      <p>Multi-dataset record linkage pipeline combining candidate generation, semantic matching and connected-components clustering.</p>
+      <p class="project-result">0.953 F1 on DBLP–ACM</p>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">SBERT</span><span class="tag">Data integration</span><span class="tag">Clustering</span></div>
+      <span class="project-link">View repository ↗</span>
+    </a>
+    <a class="project-card" data-category="featured vision nlp ml" href="https://github.com/Aya-chihoub/CLIP-Multimodal-Learning" target="_blank" rel="noopener noreferrer">
+      <div class="project-icon" aria-hidden="true">🖼️</div>
+      <p class="project-type">M2 · Coursework</p>
+      <h3>CLIP Multimodal Learning</h3>
+      <p>Evaluated image–text retrieval on ROCO medical images and zero-shot image classification on CIFAR-10 with three CLIP backbones.</p>
+      <p class="project-result">88.9% zero-shot accuracy on 1,000 CIFAR-10 images (ViT-B/32)</p>
+      <div class="project-tags"><span class="tag">CLIP</span><span class="tag">Vision–language models</span><span class="tag">PyTorch</span></div>
+      <span class="project-link">View repository ↗</span>
+    </a>
+    <a class="project-card" data-category="featured vision ml" href="https://github.com/Aya-chihoub/multi-object-tracking-kalman-yolo" target="_blank" rel="noopener noreferrer">
       <div class="project-icon" aria-hidden="true">🎥</div>
       <p class="project-type">Computer Vision</p>
       <h3>Multi-Object Tracking</h3>
@@ -462,6 +515,7 @@
       <div class="project-tags"><span class="tag">YOLO11n</span><span class="tag">Kalman filter</span><span class="tag">OpenCV</span></div>
       <span class="project-link">View repository ↗</span>
     </a>
+
     <a class="project-card" data-category="vision ml" href="https://github.com/Aya-chihoub/Underwater-Image-Classification-Robustness" target="_blank" rel="noopener noreferrer">
       <div class="project-icon" aria-hidden="true">🐠</div>
       <p class="project-type">Computer Vision</p>
@@ -471,15 +525,7 @@
       <div class="project-tags"><span class="tag">ResNet18</span><span class="tag">Robustness</span><span class="tag">Fish4Knowledge</span></div>
       <span class="project-link">View repository ↗</span>
     </a>
-    <a class="project-card" data-category="nlp software" href="https://github.com/Aya-chihoub/PromptTrap" target="_blank" rel="noopener noreferrer">
-      <div class="project-icon" aria-hidden="true">🪤</div>
-      <p class="project-type">AI Security</p>
-      <h3>PromptTrap</h3>
-      <p>Built a dashboard that links events across six decoy services to study how agents respond to hidden instructions.</p>
-      <p class="project-result">Matching events flag sessions for review without assuming an AI agent was responsible.</p>
-      <div class="project-tags"><span class="tag">Python</span><span class="tag">Honeypots</span><span class="tag">Prompt injection</span></div>
-      <span class="project-link">View repository ↗</span>
-    </a>
+
     <a class="project-card" data-category="vision ml" href="https://github.com/Aya-chihoub/hri-visual-attention" target="_blank" rel="noopener noreferrer">
       <div class="project-icon" aria-hidden="true">👁️</div>
       <p class="project-type">Human–Robot Interaction · Prototype</p>
@@ -514,15 +560,7 @@
       <div class="project-tags"><span class="tag">Sentinel-2</span><span class="tag">Rasterio</span><span class="tag">NDVI</span></div>
       <span class="project-link">View repository ↗</span>
     </a>
-    <a class="project-card" data-category="data nlp" href="https://github.com/Aya-chihoub/Data-Science-IR-Retrieval-Engine" target="_blank" rel="noopener noreferrer">
-      <div class="project-icon" aria-hidden="true">🔍</div>
-      <p class="project-type">Data Science</p>
-      <h3>Information Retrieval Engine</h3>
-      <p>Hybrid search across 216,000+ documents using lexical and semantic retrieval, reciprocal rank fusion and learning-to-rank reranking.</p>
-      <p class="project-result">0.54292 best Kaggle score · 0.4827 MRR with reranking</p>
-      <div class="project-tags"><span class="tag">Python</span><span class="tag">BM25+</span><span class="tag">SentenceTransformers</span><span class="tag">LightGBM</span></div>
-      <span class="project-link">View repository ↗</span>
-    </a>
+
     <a class="project-card" data-category="nlp ml" href="https://github.com/Aya-chihoub/LLM-Sentiment-Analysis" target="_blank" rel="noopener noreferrer">
       <div class="project-icon" aria-hidden="true">💬</div>
       <p class="project-type">M2 · Coursework</p>
@@ -532,24 +570,7 @@
       <div class="project-tags"><span class="tag">PyTorch</span><span class="tag">RoBERTa</span><span class="tag">Hugging Face</span><span class="tag">NLP</span></div>
       <span class="project-link">View repository ↗</span>
     </a>
-    <a class="project-card" data-category="vision nlp ml" href="https://github.com/Aya-chihoub/CLIP-Multimodal-Learning" target="_blank" rel="noopener noreferrer">
-      <div class="project-icon" aria-hidden="true">🖼️</div>
-      <p class="project-type">M2 · Coursework</p>
-      <h3>CLIP Multimodal Learning</h3>
-      <p>Evaluated image–text retrieval on ROCO medical images and zero-shot image classification on CIFAR-10 with three CLIP backbones.</p>
-      <p class="project-result">88.9% zero-shot accuracy on 1,000 CIFAR-10 images (ViT-B/32)</p>
-      <div class="project-tags"><span class="tag">CLIP</span><span class="tag">Vision–language models</span><span class="tag">PyTorch</span></div>
-      <span class="project-link">View repository ↗</span>
-    </a>
-    <a class="project-card" data-category="data nlp" href="https://github.com/Aya-chihoub/Entity-Resolution-Pipeline" target="_blank" rel="noopener noreferrer">
-      <div class="project-icon" aria-hidden="true">🔗</div>
-      <p class="project-type">Data Science</p>
-      <h3>Entity Resolution Pipeline</h3>
-      <p>Multi-dataset record linkage pipeline combining candidate generation, semantic matching and connected-components clustering.</p>
-      <p class="project-result">0.953 F1 on DBLP–ACM</p>
-      <div class="project-tags"><span class="tag">Python</span><span class="tag">SBERT</span><span class="tag">Data integration</span><span class="tag">Clustering</span></div>
-      <span class="project-link">View repository ↗</span>
-    </a>
+
     <a class="project-card" data-category="ml vision nlp" href="https://github.com/Aya-chihoub/GenAI-Catch-Em-All" target="_blank" rel="noopener noreferrer">
       <div class="project-icon" aria-hidden="true">🎨</div>
       <p class="project-type">M2 · Coursework</p>
@@ -712,6 +733,8 @@
     <div class="skill-group">
       <h4>NLP &amp; Generative AI</h4>
       <div class="skill-list">
+        <span class="badge">LangGraph</span>
+        <span class="badge">RAG</span>
         <span class="badge">Hugging Face Transformers</span>
         <span class="badge">SentenceTransformers</span>
         <span class="badge">CLIP</span>
@@ -723,6 +746,8 @@
     <div class="skill-group">
       <h4>Tools &amp; Development</h4>
       <div class="skill-list">
+        <span class="badge">FastAPI</span>
+        <span class="badge">Pytest</span>
         <span class="badge">Git</span>
         <span class="badge">Jupyter</span>
         <span class="badge">React.js</span>
@@ -822,11 +847,11 @@
         if (show) visible++;
       });
       buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
-      count.textContent = visible + (visible === 1 ? ' project' : ' projects');
+      count.textContent = visible + ' of ' + cards.length + ' projects';
     }
     buttons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.filter)));
     filters.hidden = false;
-    applyFilter('all');
+    applyFilter('featured');
   })();
 </script>
 </body>
