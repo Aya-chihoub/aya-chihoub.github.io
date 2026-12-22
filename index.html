@@ -287,7 +287,7 @@
       section { padding: 3.5rem 1.5rem; }
       .contact-inner { padding: 2.5rem 1.5rem; }
     }
-  
+
     section { scroll-margin-top: 5rem; }
     .hero { min-height: 85vh; }
     .hero-text .hero-kicker { font-family: 'DM Mono', monospace; color: var(--accent); font-size: .78rem; letter-spacing: .08em; margin-bottom: 1rem; }
@@ -453,9 +453,70 @@
   </div>
   <p class="project-count" aria-live="polite"></p>
   <div class="projects-grid">
+    <a class="project-card" data-category="vision ml" href="https://github.com/Aya-chihoub/multi-object-tracking-kalman-yolo" target="_blank" rel="noopener noreferrer">
+      <div class="project-icon" aria-hidden="true">🎥</div>
+      <p class="project-type">Computer Vision</p>
+      <h3>Multi-Object Tracking</h3>
+      <p>Tracked pedestrians across 795 video frames with YOLO11n and a Kalman filter. Tested how long to keep a track after a missed detection.</p>
+      <p class="project-result">Expiring stale tracks raised F1 from 29% to 87% on PETS09-S2L1.</p>
+      <div class="project-tags"><span class="tag">YOLO11n</span><span class="tag">Kalman filter</span><span class="tag">OpenCV</span></div>
+      <span class="project-link">View repository ↗</span>
+    </a>
+    <a class="project-card" data-category="vision ml" href="https://github.com/Aya-chihoub/Underwater-Image-Classification-Robustness" target="_blank" rel="noopener noreferrer">
+      <div class="project-icon" aria-hidden="true">🐠</div>
+      <p class="project-type">Computer Vision</p>
+      <h3>Underwater Fish Classification</h3>
+      <p>Fine-tuned ResNet18 on five fish classes and tested how haze, color loss, blur and noise affected the same 225 test images.</p>
+      <p class="project-result">Accuracy fell from 97.78% on clean images to 30.22% at the highest noise level.</p>
+      <div class="project-tags"><span class="tag">ResNet18</span><span class="tag">Robustness</span><span class="tag">Fish4Knowledge</span></div>
+      <span class="project-link">View repository ↗</span>
+    </a>
+    <a class="project-card" data-category="nlp software" href="https://github.com/Aya-chihoub/PromptTrap" target="_blank" rel="noopener noreferrer">
+      <div class="project-icon" aria-hidden="true">🪤</div>
+      <p class="project-type">AI Security</p>
+      <h3>PromptTrap</h3>
+      <p>Built a dashboard that links events across six decoy services to study how agents respond to hidden instructions.</p>
+      <p class="project-result">Matching events flag sessions for review without assuming an AI agent was responsible.</p>
+      <div class="project-tags"><span class="tag">Python</span><span class="tag">Honeypots</span><span class="tag">Prompt injection</span></div>
+      <span class="project-link">View repository ↗</span>
+    </a>
+    <a class="project-card" data-category="vision ml" href="https://github.com/Aya-chihoub/hri-visual-attention" target="_blank" rel="noopener noreferrer">
+      <div class="project-icon" aria-hidden="true">👁️</div>
+      <p class="project-type">Human–Robot Interaction · Prototype</p>
+      <h3>Webcam Gaze Estimation</h3>
+      <p>Used L2CS-Net to estimate gaze direction from a webcam feed. The prototype overlays horizontal and vertical gaze angles in degrees on each frame.</p>
+      <div class="project-tags"><span class="tag">PyTorch</span><span class="tag">OpenCV</span><span class="tag">L2CS-Net</span></div>
+      <span class="project-link">View repository ↗</span>
+    </a>
+    <a class="project-card" data-category="nlp data ml" href="https://github.com/Aya-chihoub/knowledge-graph" target="_blank" rel="noopener noreferrer">
+      <div class="project-icon" aria-hidden="true">🕸️</div>
+      <p class="project-type">Natural Language Processing</p>
+      <h3>Knowledge Graphs from Biographies</h3>
+      <p>Compared text representations for extracting information from Wikipedia biographies as part of a pipeline for building a knowledge graph.</p>
+      <p class="project-result">TF-IDF achieved 0.643 validation F1, ahead of Word2Vec and frozen MiniLM.</p>
+      <div class="project-tags"><span class="tag">TF-IDF</span><span class="tag">Word2Vec</span><span class="tag">MiniLM</span></div>
+      <span class="project-link">View repository ↗</span>
+    </a>
+    <a class="project-card" data-category="vision data" href="https://github.com/Aya-chihoub/biomedical-spot-detection-icy" target="_blank" rel="noopener noreferrer">
+      <div class="project-icon" aria-hidden="true">🔬</div>
+      <p class="project-type">Biomedical Imaging</p>
+      <h3>Fluorescence Spot Detection</h3>
+      <p>Compared wavelet detection with thresholding across 168 microscopy frames. In a separate image, counted fluorescent spots inside segmented nuclei.</p>
+      <p class="project-result">532 of 1,379 green spots fell within 20 nuclear regions.</p>
+      <div class="project-tags"><span class="tag">Icy</span><span class="tag">Wavelets</span><span class="tag">Segmentation</span></div>
+      <span class="project-link">View repository ↗</span>
+    </a>
+    <a class="project-card" data-category="vision data" href="https://github.com/Aya-chihoub/remote-sensing-paris-sentinel2" target="_blank" rel="noopener noreferrer">
+      <div class="project-icon" aria-hidden="true">🛰️</div>
+      <p class="project-type">Remote Sensing</p>
+      <h3>Mapping Vegetation in Paris</h3>
+      <p>Compared 14 Sentinel-2 satellite images from 2019 to 2023 to map vegetation across Paris and examine seasonal changes in the NDVI vegetation index.</p>
+      <div class="project-tags"><span class="tag">Sentinel-2</span><span class="tag">Rasterio</span><span class="tag">NDVI</span></div>
+      <span class="project-link">View repository ↗</span>
+    </a>
     <a class="project-card" data-category="data nlp" href="https://github.com/Aya-chihoub/Data-Science-IR-Retrieval-Engine" target="_blank" rel="noopener noreferrer">
       <div class="project-icon" aria-hidden="true">🔍</div>
-      <p class="project-type">Data Science · Team project</p>
+      <p class="project-type">Data Science</p>
       <h3>Information Retrieval Engine</h3>
       <p>Hybrid search across 216,000+ documents using lexical and semantic retrieval, reciprocal rank fusion and learning-to-rank reranking.</p>
       <p class="project-result">0.54292 best Kaggle score · 0.4827 MRR with reranking</p>
@@ -482,7 +543,7 @@
     </a>
     <a class="project-card" data-category="data nlp" href="https://github.com/Aya-chihoub/Entity-Resolution-Pipeline" target="_blank" rel="noopener noreferrer">
       <div class="project-icon" aria-hidden="true">🔗</div>
-      <p class="project-type">Data Science · Team project</p>
+      <p class="project-type">Data Science</p>
       <h3>Entity Resolution Pipeline</h3>
       <p>Multi-dataset record linkage pipeline combining candidate generation, semantic matching and connected-components clustering.</p>
       <p class="project-result">0.953 F1 on DBLP–ACM</p>
@@ -548,7 +609,7 @@
       <p class="project-type">M1 · Coursework</p>
       <h3>Coin Classification with Neural Networks</h3>
       <p>Explored CNN architectures for visual recognition and classification of coins.</p>
-      
+
       <div class="project-tags"><span class="tag">PyTorch</span><span class="tag">Deep learning</span></div>
       <span class="project-link">View repository ↗</span>
     </a>
@@ -557,7 +618,7 @@
       <p class="project-type">M1 · Coursework</p>
       <h3>Shape Recognition</h3>
       <p>Implemented and compared five shape descriptors (E34, GFD, SA, F0, F2) on the BDshape dataset.</p>
-      
+
       <div class="project-tags"><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Classification</span></div>
       <span class="project-link">View repository ↗</span>
     </a>
@@ -566,7 +627,7 @@
       <p class="project-type">M1 · Coursework</p>
       <h3>Argumentation Systems Solver</h3>
       <p>Python solver for abstract argumentation frameworks, finding stable, preferred and grounded extensions.</p>
-      
+
       <div class="project-tags"><span class="tag">Python</span><span class="tag">Logic</span><span class="tag">AI</span></div>
       <span class="project-link">View repository ↗</span>
     </a>
@@ -575,7 +636,7 @@
       <p class="project-type">M1 · Coursework</p>
       <h3>Online Bookstore — Microservices</h3>
       <p>Distributed bookstore with independent REST services for books and orders, orchestrated with Kubernetes and exposed via NGINX Ingress.</p>
-      
+
       <div class="project-tags"><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">Kubernetes</span></div>
       <span class="project-link">View repository ↗</span>
     </a>
@@ -584,7 +645,7 @@
       <p class="project-type">Full-stack project</p>
       <h3>EventHub</h3>
       <p>Event and participant management application with Django REST Framework, Node.js/Express and a React/Vite frontend.</p>
-      
+
       <div class="project-tags"><span class="tag">React</span><span class="tag">Django</span><span class="tag">Node.js</span><span class="tag">JWT</span></div>
       <span class="project-link">View repository ↗</span>
     </a>
