@@ -477,6 +477,30 @@
   </div>
   <p class="project-count" aria-live="polite"></p>
   <div class="projects-grid">
+    <article id="docuflow-ai" class="project-card spotlight" data-category="featured vision software" style="scroll-margin-top:5rem">
+      <div>
+        <p class="project-type">Document AI · Procurement</p>
+        <h3>DocuFlow AI</h3>
+        <p>I built an offline tool that checks invoices against purchase orders and delivery notes. It reads PDFs and scans, flags mismatched amounts and shows reviewers the source evidence before they approve an export.</p>
+        <p class="project-result">On 58 synthetic documents, 50 passed every check for extraction, matching and discrepancy detection, up from 42 with single-pass OCR. Field F1 reached 76.79% on 180 real receipts.</p>
+        <div class="project-tags"><span class="tag">Python</span><span class="tag">RapidOCR</span><span class="tag">FastAPI</span><span class="tag">SQLite</span></div>
+        <div class="demo-links">
+          <a class="btn btn-primary" href="https://github.com/Aya-chihoub/DocuFlow-AI" target="_blank" rel="noopener noreferrer">Code &amp; results ↗</a>
+          <a class="btn btn-ghost" href="https://raw.githubusercontent.com/Aya-chihoub/DocuFlow-AI/534ae25917c12a09f899e7bc642d80e0f5f3494e/docs/walkthrough.gif" target="_blank" rel="noopener noreferrer">Watch walkthrough ↗</a>
+        </div>
+        <small>Runs locally on CPU without an API key. The walkthrough uses synthetic records.</small>
+      </div>
+      <figure class="screens" aria-label="DocuFlow AI screenshots">
+        <a class="cover" href="https://raw.githubusercontent.com/Aya-chihoub/DocuFlow-AI/534ae25917c12a09f899e7bc642d80e0f5f3494e/docs/review.png" aria-label="Enlarge DocuFlow AI invoice review">
+          <img loading="lazy" src="https://raw.githubusercontent.com/Aya-chihoub/DocuFlow-AI/534ae25917c12a09f899e7bc642d80e0f5f3494e/docs/review.png" width="1440" height="1000" alt="DocuFlow AI flags a $94 invoice because the order adds up to $77.">
+        </a>
+        <figcaption>
+          <a href="https://raw.githubusercontent.com/Aya-chihoub/DocuFlow-AI/534ae25917c12a09f899e7bc642d80e0f5f3494e/docs/review.png" data-description="DocuFlow AI flags a $94 invoice because the order adds up to $77.">Invoice review ↗</a>
+          <a href="https://raw.githubusercontent.com/Aya-chihoub/DocuFlow-AI/534ae25917c12a09f899e7bc642d80e0f5f3494e/docs/workspace.png" data-description="The document inbox shows matched orders, invoices, receipts and delivery notes.">Inbox ↗</a>
+          <a href="https://raw.githubusercontent.com/Aya-chihoub/DocuFlow-AI/534ae25917c12a09f899e7bc642d80e0f5f3494e/docs/evaluation.png" data-description="Evaluation results for real invoices and receipts alongside separate synthetic delivery note scores.">Evaluation ↗</a>
+        </figcaption>
+      </figure>
+    </article>
     <article class="project-card spotlight" data-category="featured live nlp data software">
       <div>
         <p class="project-type">Agentic AI · Data analytics</p>
