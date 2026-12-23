@@ -329,7 +329,8 @@
     .demo-links {display:flex;flex-wrap:wrap;gap:.65rem;margin:1.2rem 0 .45rem}
     .demo-links .btn-primary {background:#5641c7}
     .demo-links .btn-primary:hover {background:#402ba9}
-    .spotlight small {font-size:.77rem;color:#545468}
+    .eventhub .btn {padding:.6rem .85rem}
+    .project-card small {font-size:.77rem;color:#545468}
     .spotlight img {display:block;width:100%;height:auto;border-radius:9px;box-shadow:0 10px 24px #24145817}
     .spotlight h3 {font-size:clamp(1.7rem,3vw,2.4rem)}
     .projects-grid .spotlight[hidden] {display:none}
@@ -451,9 +452,10 @@
 <section id="projects">
   <p class="section-label">Selected work · 2025–2026</p>
   <h2 class="section-title">Projects</h2>
-  <p class="section-intro">Start with six featured projects or filter the full collection by field. Each project links to its code and methods.</p>
+  <p class="section-intro">Try InsightOps without an account, sign in to EventHub, or explore the full collection by field.</p>
   <div class="project-filters" aria-label="Filter projects" hidden>
     <button type="button" class="filter-btn" data-filter="featured" aria-pressed="true">Featured</button>
+    <button type="button" class="filter-btn" data-filter="live" aria-pressed="false">Live demos</button>
     <button type="button" class="filter-btn" data-filter="all" aria-pressed="false">All</button>
     <button type="button" class="filter-btn" data-filter="ml" aria-pressed="false">Machine Learning</button>
     <button type="button" class="filter-btn" data-filter="vision" aria-pressed="false">Computer Vision</button>
@@ -463,7 +465,7 @@
   </div>
   <p class="project-count" aria-live="polite"></p>
   <div class="projects-grid">
-    <article class="project-card spotlight" data-category="featured nlp data software">
+    <article class="project-card spotlight" data-category="featured live nlp data software">
       <div>
         <p class="project-type">Agentic AI · Data analytics</p>
         <h3>InsightOps</h3>
@@ -478,6 +480,19 @@
         <small>The live agent uses Groq and may take a minute to wake up. The instant version uses browser rules. Neither requires a key from you.</small>
       </div>
       <a href="https://insightops-aya.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Open the InsightOps live demo"><img src="insightops.png" width="1440" height="1055" alt="InsightOps dashboard showing the September 2012 peak of 218,573 bike rentals."/></a>
+    </article>
+    <article class="project-card eventhub" data-category="featured live software">
+      <div class="project-icon" aria-hidden="true">🗓️</div>
+      <p class="project-type">Full-stack project</p>
+      <h3>EventHub</h3>
+      <p>Manage events and participants in a React app with Django REST Framework and Node.js APIs.</p>
+
+      <div class="project-tags"><span class="tag">React</span><span class="tag">Django</span><span class="tag">Node.js</span><span class="tag">JWT</span></div>
+      <div class="demo-links">
+        <a class="btn btn-primary" href="https://eventhub-ten-blond.vercel.app/" target="_blank" rel="noopener noreferrer">Open EventHub ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/Aya-chihoub/EVENTHUB" target="_blank" rel="noopener noreferrer">Code ↗</a>
+      </div>
+      <small>Sign-in required to use the app.</small>
     </article>
     <a class="project-card" data-category="featured data nlp" href="https://github.com/Aya-chihoub/Data-Science-IR-Retrieval-Engine" target="_blank" rel="noopener noreferrer">
       <div class="project-icon" aria-hidden="true">🔍</div>
@@ -668,15 +683,6 @@
       <p>Distributed bookstore with independent REST services for books and orders, orchestrated with Kubernetes and exposed via NGINX Ingress.</p>
 
       <div class="project-tags"><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span><span class="tag">Kubernetes</span></div>
-      <span class="project-link">View repository ↗</span>
-    </a>
-    <a class="project-card" data-category="software" href="https://github.com/Aya-chihoub/EVENTHUB" target="_blank" rel="noopener noreferrer">
-      <div class="project-icon" aria-hidden="true">🗓️</div>
-      <p class="project-type">Full-stack project</p>
-      <h3>EventHub</h3>
-      <p>Event and participant management application with Django REST Framework, Node.js/Express and a React/Vite frontend.</p>
-
-      <div class="project-tags"><span class="tag">React</span><span class="tag">Django</span><span class="tag">Node.js</span><span class="tag">JWT</span></div>
       <span class="project-link">View repository ↗</span>
     </a>
   </div>
