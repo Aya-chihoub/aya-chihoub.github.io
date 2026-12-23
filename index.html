@@ -464,7 +464,7 @@
 <section id="projects">
   <p class="section-label">Selected work · 2025–2026</p>
   <h2 class="section-title">Projects</h2>
-  <p class="section-intro">Try InsightOps and EventHub without an account, or explore the full collection by field.</p>
+  <p class="section-intro">Try InsightOps, ResolveAI and EventHub without an account, or explore the full collection by field.</p>
   <div class="project-filters" aria-label="Filter projects" hidden>
     <button type="button" class="filter-btn" data-filter="featured" aria-pressed="true">Featured</button>
     <button type="button" class="filter-btn" data-filter="live" aria-pressed="false">Live demos</button>
@@ -498,6 +498,30 @@
         <figcaption>
           <a href="insightops.png" data-description="Monthly rental demand and the September 2012 peak of 218,573 rides.">Dashboard ↗</a>
           <a href="insightops-anomalies.png" data-description="Daily demand in 2012 with 16 unusual days highlighted in orange.">Anomalies ↗</a>
+        </figcaption>
+      </figure>
+    </article>
+    <article id="resolveai" class="project-card spotlight" data-category="featured live nlp software">
+      <div>
+        <p class="project-type">Agentic AI · IT operations</p>
+        <h3>ResolveAI</h3>
+        <p>I built a LangGraph agent that investigates simulated service outages. It checks logs and metrics against runbooks, revises its diagnosis when a probe contradicts it and waits for approval before testing a fix.</p>
+        <p class="project-result">The agent resolved 40 of 48 simulated incidents, compared with 25 for a baseline that used the first matching log entry. It escalated all eight cases with missing telemetry.</p>
+        <div class="project-tags"><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">FastAPI</span><span class="tag">Docker</span></div>
+        <div class="demo-links">
+          <a class="btn btn-primary" href="https://resolveai-aya.onrender.com/" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/Aya-chihoub/ResolveAI" target="_blank" rel="noopener noreferrer">Code &amp; results ↗</a>
+        </div>
+        <small>No API key needed. The demo may take a minute to start. Choose “Try a misleading alert” to see the agent change its diagnosis.</small>
+      </div>
+      <figure class="screens" aria-label="ResolveAI screenshots">
+        <a class="cover" href="resolveai.png" aria-label="Enlarge ResolveAI investigation">
+          <img loading="lazy" src="resolveai.png" width="1360" height="1170" alt="ResolveAI rules out an upstream timeout and requests approval to restore database connectivity.">
+        </a>
+        <figcaption>
+          <a href="resolveai.png" data-description="ResolveAI rules out an upstream timeout and requests approval to restore database connectivity.">Investigation ↗</a>
+          <a href="resolveai-verified.png" data-description="Checkout, database and inventory return HTTP 200 after the approved fix.">Recovery ↗</a>
+          <a href="resolveai-evaluation.png" data-description="Offline evaluation of the agent and a log matching baseline across 48 simulated incidents.">Evaluation ↗</a>
         </figcaption>
       </figure>
     </article>
