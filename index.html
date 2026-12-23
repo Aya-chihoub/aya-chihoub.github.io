@@ -325,16 +325,28 @@
       .hero-visual { display: none; }
       .hero { grid-template-columns: 1fr; }
     }
-  .projects-grid .spotlight {grid-column:1/-1; display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:2rem;background:linear-gradient(115deg,#fff,#f0edff);border-color:#cfc5fc}
+  .projects-grid .spotlight {grid-column:1/-1; display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:2rem;background:linear-gradient(115deg,#fff,#f0edff);border-color:#cfc5fc}
     .demo-links {display:flex;flex-wrap:wrap;gap:.65rem;margin:1.2rem 0 .45rem}
     .demo-links .btn-primary {background:#5641c7}
     .demo-links .btn-primary:hover {background:#402ba9}
-    .eventhub .btn {padding:.6rem .85rem}
+    .demo-links .btn {padding:.65rem .85rem;font-size:.81rem}
+    .projects-grid .eventhub {background:linear-gradient(115deg,#fff,#eaf3ff);border-color:#c3d7ee}
+    .screens {min-width:0;margin:0}
+    .cover {display:block;cursor:zoom-in;border-radius:10px;border:1px solid #d5dce9}
+    .screens figcaption {display:flex;flex-wrap:wrap;justify-content:center;gap:0 1rem;margin-top:.7rem}
+    .screens figcaption a {padding:.5rem 0;color:#433698;font-size:.8rem;font-weight:500;text-decoration:none}
+    .screens figcaption a:hover {text-decoration:underline}
+    #viewer {margin:auto;padding:0;border:0;border-radius:14px;background:white;color:#19243a;max-width:96vw;max-height:96dvh}
+    #viewer::backdrop {background:rgba(13,20,43,.82)}
+    #viewer img {display:block;max-width:94vw;max-height:78dvh;margin:auto}
+    #viewer header {display:flex;align-items:center;justify-content:space-between;padding:.6rem 1rem;gap:.8rem}
+    #viewer button {font:inherit;font-size:.9rem;cursor:pointer;padding:.55rem .85rem;border:0;border-radius:8px;background:#eeeaff;color:#382c85}
+    #viewer strong {font-size:.92rem}
     .project-card small {font-size:.77rem;color:#545468}
     .spotlight img {display:block;width:100%;height:auto;border-radius:9px;box-shadow:0 10px 24px #24145817}
     .spotlight h3 {font-size:clamp(1.7rem,3vw,2.4rem)}
     .projects-grid .spotlight[hidden] {display:none}
-    @media(max-width:760px){.projects-grid .spotlight {grid-template-columns:1fr;gap:1.2rem;padding:1.3rem}}
+    @media(max-width:860px){.projects-grid .spotlight {grid-template-columns:1fr;gap:1.2rem;padding:1.3rem}}
     </style>
 </head>
 <body>
@@ -469,7 +481,7 @@
       <div>
         <p class="project-type">Agentic AI · Data analytics</p>
         <h3>InsightOps</h3>
-        <p>Which month saw the most bike rentals after adjusting for month length? I built a LangGraph agent that retrieves business definitions, asks an LLM to plan an analysis, then checks read-only SQL results against Pandas.</p>
+        <p>I built a LangGraph agent that answers questions about bike rentals. It retrieves business definitions, plans the analysis with an LLM and checks read-only SQL results against Pandas.</p>
         <p class="project-result">All 32 curated offline questions matched independent calculations. The 71-test suite also covers query safety and recovery from failed checks.</p>
         <div class="project-tags"><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">FastAPI</span><span class="tag">SQLite</span></div>
         <div class="demo-links">
@@ -477,22 +489,41 @@
           <a class="btn btn-ghost" href="https://aya-chihoub.github.io/InsightOps/" target="_blank" rel="noopener noreferrer">Instant demo ↗</a>
           <a class="btn btn-ghost" href="https://github.com/Aya-chihoub/InsightOps" target="_blank" rel="noopener noreferrer">Code &amp; results ↗</a>
         </div>
-        <small>The live agent uses Groq and may take a minute to wake up. The instant version uses browser rules. Neither requires a key from you.</small>
+        <small>No API key needed. The Groq agent may take a minute to start. The instant demo runs locally with rules.</small>
       </div>
-      <a href="https://insightops-aya.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Open the InsightOps live demo"><img src="insightops.png" width="1440" height="1055" alt="InsightOps dashboard showing the September 2012 peak of 218,573 bike rentals."/></a>
+      <figure class="screens" aria-label="InsightOps screenshots">
+        <a class="cover" href="insightops.png" aria-label="Enlarge InsightOps dashboard">
+          <img loading="lazy" src="insightops.png" width="1440" height="1055" alt="Monthly rental demand and the September 2012 peak of 218,573 rides.">
+        </a>
+        <figcaption>
+          <a href="insightops.png" data-description="Monthly rental demand and the September 2012 peak of 218,573 rides.">Dashboard ↗</a>
+          <a href="insightops-anomalies.png" data-description="Daily demand in 2012 with 16 unusual days highlighted in orange.">Anomalies ↗</a>
+        </figcaption>
+      </figure>
     </article>
-    <article class="project-card eventhub" data-category="featured live software">
-      <div class="project-icon" aria-hidden="true">🗓️</div>
-      <p class="project-type">Full-stack project</p>
-      <h3>EventHub</h3>
-      <p>Manage events and participants in a React app with Django REST Framework and Node.js APIs.</p>
-
-      <div class="project-tags"><span class="tag">React</span><span class="tag">Django</span><span class="tag">Node.js</span><span class="tag">JWT</span></div>
-      <div class="demo-links">
-        <a class="btn btn-primary" href="https://eventhub-ten-blond.vercel.app/demo" target="_blank" rel="noopener noreferrer">Try guest demo ↗</a>
-        <a class="btn btn-ghost" href="https://github.com/Aya-chihoub/EVENTHUB" target="_blank" rel="noopener noreferrer">Code ↗</a>
+    <article class="project-card spotlight eventhub" data-category="featured live software">
+      <div>
+        <p class="project-type">Full-stack development · Event management</p>
+        <h3>EventHub</h3>
+        <p>I built a React dashboard for scheduling events, tracking registrations and managing waitlists. It supports both Django REST Framework and Node.js APIs.</p>
+        <p class="project-result">Try the full Design Systems Lab session. Cancel a registration to see the first person on the waitlist take the open seat.</p>
+        <div class="project-tags"><span class="tag">React</span><span class="tag">Django</span><span class="tag">Node.js</span><span class="tag">JWT</span></div>
+        <div class="demo-links">
+          <a class="btn btn-primary" href="https://eventhub-ten-blond.vercel.app/demo" target="_blank" rel="noopener noreferrer">Try guest demo ↗</a>
+          <a class="btn btn-ghost" href="https://github.com/Aya-chihoub/EVENTHUB" target="_blank" rel="noopener noreferrer">Code ↗</a>
+        </div>
+        <small>No sign-in required. Changes stay in your tab and reset when you exit the demo.</small>
       </div>
-      <small>No sign-in required. Changes stay in your tab and reset when you exit the demo.</small>
+      <figure class="screens" aria-label="EventHub screenshots">
+        <a class="cover" href="eventhub-dashboard.png" aria-label="Enlarge EventHub dashboard">
+          <img loading="lazy" src="eventhub-dashboard.png" width="1800" height="1344" alt="EventHub guest dashboard with five events and twelve registrations.">
+        </a>
+        <figcaption>
+          <a href="eventhub-dashboard.png" data-description="EventHub guest dashboard with five events and twelve registrations.">Dashboard ↗</a>
+          <a href="eventhub-events.png" data-description="Event list with dates, locations, status filters and participant counts.">Events ↗</a>
+          <a href="eventhub-waitlist.png" data-description="Design Systems Lab at capacity with three registrations and two people waiting.">Waitlist ↗</a>
+        </figcaption>
+      </figure>
     </article>
     <a class="project-card" data-category="featured data nlp" href="https://github.com/Aya-chihoub/Data-Science-IR-Retrieval-Engine" target="_blank" rel="noopener noreferrer">
       <div class="project-icon" aria-hidden="true">🔍</div>
@@ -848,7 +879,33 @@
   <p>Aya Chihoub · Paris, France · 2026</p>
 </footer>
 
+<dialog id="viewer" aria-labelledby="shot-title">
+  <header><strong id="shot-title"></strong><button type="button">Close ×</button></header>
+  <img alt="">
+</dialog>
 <script>
+  (() => {
+    const viewer = document.querySelector('#viewer');
+    if (!viewer.showModal) return;
+    const image = viewer.querySelector('img');
+    document.querySelectorAll('.screens a').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const shot = link.matches('.cover') ? link.closest('figure').querySelector('figcaption a') : link;
+        const project = link.closest('article').querySelector('h3').textContent;
+        viewer.querySelector('strong').textContent = project + ' · ' + shot.textContent.replace(' ↗', '');
+        image.alt = shot.dataset.description;
+        image.src = shot.href;
+        viewer.showModal();
+      });
+    });
+    viewer.querySelector('button').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('click', event => {
+      if (event.target === viewer) viewer.close();
+    });
+  })();
+
   (() => {
     const filters = document.querySelector('.project-filters');
     const buttons = Array.from(filters.querySelectorAll('button'));
